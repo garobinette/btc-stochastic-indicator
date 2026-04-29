@@ -129,9 +129,16 @@ python main.py data/sample/btc_daily_prices.xlsx -k 21 -s 5 --macd-fast 8 -o res
 Each run produces two files in the output directory:
 
 1. **`<filename>_analysis.png`** — Three-panel chart with price, stochastic oscillator, and MACD
-2. **`<filename>_analysis_results.xlsx`** — Original data with computed %K, %D, MACD, MACD_Signal, and MACD_Hist columns
+2. **`<filename>_analysis_results.xlsx`** — Multi-sheet workbook with four tabs:
 
-A signal summary is printed to the terminal, including a confluence section when both indicators fire together:
+| Sheet                | Contents                                                              |
+|----------------------|-----------------------------------------------------------------------|
+| **Price Data**       | Full daily OHLC data with computed %K, %D, MACD, MACD_Signal, MACD_Hist |
+| **Stochastic Signals** | Every stochastic crossover — date, signal type, close, %K, %D      |
+| **MACD Signals**     | Every MACD crossover — date, signal type, close, MACD, signal line   |
+| **Confluence Signals** | Where both indicators agree within 3 days — stochastic date, MACD date, close, and all indicator values |
+
+A signal summary is also printed to the terminal, including a confluence section when both indicators fire together:
 
 ```
 ══════════════════════════════════════════════════════════════════════════
